@@ -1,5 +1,185 @@
 <!DOCTYPE html>
+<html lang="sv">
 <head>
-    <p>Det här är Safejoint UF!</p>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Företagsnamn</title>
+<style>
+  :root {
+    --bg: #f5f7f8;
+    --surface: #ffffff;
+    --ink: #1c2530;
+    --muted: #5b6672;
+    --line: #d9dfe4;
+    --accent: #1f6f6b;
+    --accent-ink: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+  header { background: var(--surface); border-bottom: 1px solid var(--line); }
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 0 0; }
+  .logo { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.01em; }
+
+  [role="tablist"] { display: flex; gap: 4px; margin-top: 12px; }
+  [role="tab"] {
+    appearance: none; background: none; border: 0; cursor: pointer;
+    font: inherit; font-weight: 600; color: var(--muted);
+    padding: 12px 18px; border-bottom: 3px solid transparent;
+  }
+  [role="tab"]:hover { color: var(--ink); }
+  [role="tab"][aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+  [role="tab"]:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+  main { padding: 40px 0 64px; }
+  [role="tabpanel"][hidden] { display: none; }
+  h1 { font-size: clamp(1.8rem, 4vw, 2.4rem); line-height: 1.2; margin: 0 0 8px; letter-spacing: -0.01em; }
+  .lead { color: var(--muted); max-width: 60ch; margin: 0 0 32px; }
+
+  .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  .product { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; }
+  .product .img {
+    aspect-ratio: 4 / 3; background: #e3e9ec; color: var(--muted);
+    display: grid; place-items: center; font-size: 0.9rem;
+  }
+  .product img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .product .body { padding: 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .product h2 { font-size: 1.1rem; margin: 0; }
+  .product p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+  .price { margin-top: auto; padding-top: 10px; font-weight: 700; }
+
+  .about { display: grid; gap: 32px; max-width: 720px; }
+  .about h2 { font-size: 1.2rem; margin: 0 0 6px; }
+  .about p { margin: 0; }
+  .contact { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 20px; }
+  .contact a { color: var(--accent); }
+
+  footer { border-top: 1px solid var(--line); padding: 20px 0; color: var(--muted); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div class="logo">Företagsnamn</div>
+    </div>
+    <div role="tablist" aria-label="Sidor">
+      <button role="tab" id="tab-produkter" aria-controls="panel-produkter" aria-selected="true">Produkter</button>
+      <button role="tab" id="tab-om-oss" aria-controls="panel-om-oss" aria-selected="false" tabindex="-1">Om oss</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ===== FLIK 1: PRODUKTER ===== -->
+  <section role="tabpanel" id="panel-produkter" aria-labelledby="tab-produkter">
+    <h1>Våra produkter</h1>
+    <p class="lead">Här kan du skriva en kort inledning om ert sortiment.</p>
+
+    <div class="grid">
+      <!-- Kopiera ett helt <article>-block för varje ny produkt.
+           Byt ut <div class="img">...</div> mot: <img src="bild.jpg" alt="Beskrivning"> -->
+      <article class="product">
+        <div class="img">Produktbild</div>
+        <div class="body">
+          <h2>Produkt 1</h2>
+          <p>Kort beskrivning av produkten.</p>
+          <div class="price">000 kr</div>
+        </div>
+      </article>
+
+      <article class="product">
+        <div class="img">Produktbild</div>
+        <div class="body">
+          <h2>Produkt 2</h2>
+          <p>Kort beskrivning av produkten.</p>
+          <div class="price">000 kr</div>
+        </div>
+      </article>
+
+      <article class="product">
+        <div class="img">Produktbild</div>
+        <div class="body">
+          <h2>Produkt 3</h2>
+          <p>Kort beskrivning av produkten.</p>
+          <div class="price">000 kr</div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== FLIK 2: OM OSS ===== -->
+  <section role="tabpanel" id="panel-om-oss" aria-labelledby="tab-om-oss" hidden>
+    <h1>Om oss</h1>
+    <p class="lead">Berätta kort vilka ni är och vad ni gör.</p>
+
+    <div class="about">
+      <div>
+        <h2>Vår historia</h2>
+        <p>Skriv här när och varför ni startade.</p>
+      </div>
+      <div>
+        <h2>Vad vi gör</h2>
+        <p>Beskriv er verksamhet och vad som skiljer er från andra.</p>
+      </div>
+      <div>
+        <h2>Teamet</h2>
+        <p>Presentera de som arbetar hos er.</p>
+      </div>
+      <div class="contact">
+        <h2>Kontakt</h2>
+        <p>E-post: <a href="mailto:info@example.se">info@example.se</a><br>
+           Telefon: 00-000 00 00<br>
+           Adress: Gatan 1, 000 00 Staden</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">© <span id="year"></span> Företagsnamn</div>
+</footer>
+
+<script>
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+
+  function show(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) tab.focus();
+    history.replaceState(null, '', '#' + tab.id.replace('tab-', ''));
+  }
+
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { show(tab); });
+    tab.addEventListener('keydown', function (e) {
+      var next = null;
+      if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+      if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+      if (next) { e.preventDefault(); show(next, true); }
+    });
+  });
+
+  // Öppna rätt flik om adressen slutar på #om-oss eller #produkter
+  var start = document.getElementById('tab-' + location.hash.slice(1));
+  if (start) show(start);
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
 </body>
 </html>
